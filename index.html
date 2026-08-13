@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#641c1c">
+  <meta name="description" content="Faça sua doação para apoiar as ações da nossa paróquia e receba uma Medalha de São Bento como gesto de agradecimento.">
+  <title>Campanha Medalha de São Bento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --wine:#6c2020;
+      --wine-2:#571616;
+      --wine-3:#3f1010;
+      --gold:#bd9656;
+      --gold-2:#dbc495;
+      --cream:#f7f1e8;
+      --cream-2:#eee3d3;
+      --paper:#fffdf9;
+      --text:#2f2925;
+      --muted:#746b64;
+      --line:#e5d9ca;
+      --green:#1f6b45;
+      --shadow:0 24px 55px rgba(59,31,20,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--text);font-family:"DM Sans",Arial,sans-serif;line-height:1.58;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 38px));margin-inline:auto}
+
+    /* Header / Hero: mantém a linguagem visual da página atual */
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--wine-3)}
+    .brand-mark{width:38px;height:38px;border:1px solid var(--gold-2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:19px;background:#fffaf1}
+    .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.03em}
+    .nav-cta{border:1px solid rgba(108,32,32,.18);padding:10px 16px;border-radius:999px;color:var(--wine);font-weight:700;background:#fff}
+
+    .hero{background:linear-gradient(180deg,#fbf7f0 0%,#f7f1e8 100%);border-top:1px solid rgba(189,150,86,.12);border-bottom:1px solid var(--line);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;min-height:610px;align-items:center;gap:60px;padding:55px 0}
+    .kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--gold)}
+    .kicker::before{content:"";width:30px;height:1px;background:var(--gold)}
+    h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--wine-3);margin-top:0}
+    h1{font-size:clamp(42px,5.8vw,68px);line-height:1.02;letter-spacing:-.035em;margin:15px 0 22px}
+    .hero-copy>p{font-size:18px;color:#655c56;max-width:610px;margin:0 0 26px}
+    .primary{border:0;border-radius:12px;padding:15px 21px;background:var(--wine);color:white;font-weight:700;box-shadow:0 10px 26px rgba(108,32,32,.18);transition:.2s}
+    .primary:hover{background:var(--wine-2);transform:translateY(-1px)}
+    .trust{margin-top:14px;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+    .hero-photo{position:relative}
+    .hero-photo img{width:100%;aspect-ratio:1.05/1;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+    .photo-caption{position:absolute;left:20px;bottom:18px;background:rgba(255,253,249,.93);backdrop-filter:blur(8px);padding:11px 14px;border-radius:12px;font-size:12px;color:var(--muted);box-shadow:0 8px 25px rgba(0,0,0,.08)}
+    .photo-caption strong{display:block;color:var(--wine-3)}
+
+    .impact{background:var(--wine-3);color:#fff}
+    .impact-inner{min-height:116px;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:40px}
+    .impact-number{display:flex;align-items:baseline;gap:12px}.impact-number strong{font-family:"Playfair Display",serif;font-size:42px;color:#fff0cf}.impact-number span{font-size:13px;color:#e6d8d0;max-width:230px}
+    .impact-phrase{border-left:1px solid rgba(255,255,255,.22);padding-left:40px;color:#f2eae4}.impact-phrase b{color:#fff}
+
+    .section{padding:86px 0}
+    .section.alt{background:#fbf7f1}
+    .section-head{max-width:700px;margin:0 auto 42px;text-align:center}
+    .section-head .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:10px}
+    .section-head h2{font-size:clamp(32px,4vw,46px);line-height:1.08;margin-bottom:12px}
+    .section-head p{color:var(--muted);margin:0}
+
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px;min-height:190px}
+    .step-no{font-family:"Playfair Display",serif;color:var(--gold);font-size:28px;margin-bottom:22px}
+    .step-card h3{font-size:21px;margin-bottom:8px}.step-card p{font-size:14px;color:var(--muted);margin:0}
+
+    .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:65px}
+    .about-image{position:relative}.about-image img{border-radius:24px;box-shadow:var(--shadow);width:100%;aspect-ratio:1.2/1;object-fit:cover}
+    .about-copy .eyebrow{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+    .about-copy h2{font-size:clamp(34px,4vw,48px);line-height:1.08;margin:12px 0 18px}.about-copy p{color:var(--muted);font-size:16px}
+    .signature{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}.signature .mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:white;font-family:Georgia,serif}.signature small{display:block;color:var(--muted)}
+
+    /* Área de contribuição adaptada */
+    .donation-wrap{max-width:790px;margin:auto}
+    .donation-title{text-align:center;margin-bottom:26px}.donation-title .eyebrow{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}.donation-title h2{font-size:clamp(34px,4.2vw,48px);margin:9px 0 9px}.donation-title p{color:var(--muted);margin:0}
+    .quote{margin:23px auto 30px;text-align:center;color:#85776d;font-family:Georgia,serif;font-style:italic}
+
+    .checkout{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+    .checkout-top{padding:22px 26px 17px;border-bottom:1px solid var(--line);background:#fffdf9}
+    .progress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .progress-item{display:flex;align-items:center;gap:9px;color:#9a918a;font-size:12px;font-weight:700;min-width:0}
+    .progress-item .dot{width:28px;height:28px;border-radius:50%;background:#efe9e1;display:grid;place-items:center;flex:0 0 auto;color:#8e837b}
+    .progress-item.active{color:var(--wine)}.progress-item.active .dot{background:var(--wine);color:#fff}.progress-item.done{color:var(--green)}.progress-item.done .dot{background:#e4f1ea;color:var(--green)}
+    .panel{display:none;padding:30px}.panel.active{display:block}
+    .panel h3{font-size:28px;margin-bottom:7px}.panel>.intro{color:var(--muted);margin:0 0 24px;font-size:14px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field.third{grid-column:span 1}
+    label{font-size:12px;font-weight:700;color:#514943}
+    input,select{width:100%;border:1px solid #ddd1c4;border-radius:11px;background:#fffdf9;padding:13px 14px;color:var(--text);outline:none;transition:.15s}
+    input:focus,select:focus{border-color:#b98b4a;box-shadow:0 0 0 3px rgba(189,150,86,.13)}
+    input[readonly]{background:#f6f1e9;color:#746c66}
+    .field-error{display:none;color:#a83a35;font-size:11px}.invalid input,.invalid select{border-color:#b84b43}.invalid .field-error{display:block}
+    .cep-row{display:grid;grid-template-columns:1fr auto;gap:8px}.small-btn{border:1px solid #d8ccbe;border-radius:10px;background:#fff;padding:0 14px;font-weight:700;color:var(--wine)}
+    .privacy-note{margin-top:17px;border-radius:12px;background:#f8f3ec;padding:12px 14px;color:#746a63;font-size:11px;border:1px solid #eee3d7}
+    .checkline{display:flex;gap:10px;align-items:flex-start;margin-top:15px;font-size:12px;color:#655c56}.checkline input{width:17px;height:17px;margin-top:2px;accent-color:var(--wine)}
+    .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.back{border:1px solid #d9cec2;border-radius:11px;background:#fff;padding:13px 16px;color:#655b55;font-weight:700}.next{border:0;border-radius:11px;background:var(--wine);padding:14px 19px;color:#fff;font-weight:700}
+
+    .address-summary{background:#faf6f0;border:1px solid #eadfd3;border-radius:14px;padding:15px;margin-bottom:20px;font-size:13px;color:#655b54}.address-summary strong{display:block;color:var(--wine-3);margin-bottom:4px}.edit-link{display:inline-block;margin-top:6px;color:var(--wine);font-weight:700;font-size:12px;text-decoration:underline}
+    .amount-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.amount-card{position:relative;border:1px solid #ddcfbf;border-radius:15px;background:#fffdf9;padding:18px 17px;text-align:left;min-height:90px;transition:.15s;color:var(--wine-3)}.amount-card:hover{border-color:var(--gold)}.amount-card.selected{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine);background:#fff9f5}.amount-card small{display:block;text-transform:uppercase;font-size:9px;letter-spacing:.12em;color:var(--gold);font-weight:700}.amount-card strong{display:block;font-size:26px;font-family:"Playfair Display",serif;margin-top:4px}.amount-card .badge{position:absolute;right:10px;top:10px;background:#f0e2c7;color:#7c5e30;font-size:9px;font-weight:700;padding:4px 7px;border-radius:999px}.custom-box{display:none;margin-top:12px}.custom-box.show{display:block}.custom-box span{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+
+    .review{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.review-box{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffdf9}.review-box small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.review-box strong{font-size:17px;color:var(--wine-3)}
+    .pix-head{text-align:center;margin-bottom:20px}.pix-value{font-family:"Playfair Display",serif;font-size:42px;color:var(--wine);line-height:1}.pix-head p{font-size:13px;color:var(--muted);margin:8px 0 0}
+    .pix-box{display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:center;background:#faf6ef;border:1px solid var(--line);border-radius:18px;padding:20px}
+    #qrcode{width:190px;height:190px;background:#fff;border:1px solid #e1d9cf;border-radius:12px;padding:10px;display:grid;place-items:center;margin:auto}#qrcode img,#qrcode canvas{max-width:100%!important;height:auto!important}
+    .pix-copy label{display:block;margin-bottom:6px}.pix-code{width:100%;height:96px;border:1px solid #ddd0c2;background:white;border-radius:10px;padding:11px;font-size:11px;resize:none;word-break:break-all}.copy-btn{width:100%;margin-top:8px;border:0;border-radius:10px;background:var(--wine);color:white;padding:12px;font-weight:700}
+    .receiver{margin-top:14px;padding:11px 13px;border-left:3px solid var(--gold);background:#fff;color:#6f655f;font-size:11px}.receiver strong{color:var(--wine-3)}
+    .paid-btn{margin-top:18px;width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:14px 18px;font-weight:700}.paid-help{text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff}.feature-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f3e8d6;color:var(--wine);font-size:17px;margin-bottom:17px}.feature h3{font-size:20px;margin-bottom:8px}.feature p{margin:0;color:var(--muted);font-size:14px}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery-card{position:relative;overflow:hidden;border-radius:22px}.gallery-card img{width:100%;aspect-ratio:1.45/1;object-fit:cover;transition:.4s}.gallery-card:hover img{transform:scale(1.02)}.gallery-caption{position:absolute;left:18px;right:18px;bottom:16px;background:rgba(255,253,249,.92);backdrop-filter:blur(7px);border-radius:12px;padding:12px 14px}.gallery-caption strong{display:block;color:var(--wine-3)}.gallery-caption span{font-size:11px;color:var(--muted)}
+    .image-note{text-align:center;color:#91847b;font-size:11px;margin-top:15px}
+
+    .faq{max-width:820px;margin:auto}.faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}.faq-q{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700;color:var(--wine-3)}.faq-q span:last-child{color:var(--gold);font-size:18px}.faq-a{display:none;color:var(--muted);font-size:14px;padding:0 0 18px}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+
+    footer{background:#3e1010;color:#e9ddd5;padding:38px 0}.footer-inner{display:flex;justify-content:space-between;gap:30px;align-items:flex-end}.footer-brand{font-family:"Playfair Display",serif;font-size:25px;color:#fff}.footer-inner p{font-size:12px;color:#cbbab0;margin:4px 0 0}.footer-right{text-align:right;font-size:12px;color:#cbbab0}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#2d2926;color:white;padding:11px 15px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.18)}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media(max-width:850px){
+      .hero-grid,.about-grid{grid-template-columns:1fr;gap:34px}.hero-grid{padding:40px 0 46px;min-height:auto}.hero-photo{order:-1}.hero-photo img{aspect-ratio:1.45/1}.impact-inner{grid-template-columns:1fr;gap:0;padding:20px 0}.impact-phrase{border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:14px 0 0;margin-top:14px}.steps,.features{grid-template-columns:1fr}.section{padding:64px 0}.pix-box{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{text-align:left}
+    }
+    @media(max-width:600px){
+      .container{width:min(100% - 26px,1120px)}.nav{height:68px}.brand small{display:none}.nav-cta{font-size:12px;padding:9px 12px}.hero-grid{gap:26px}.hero-photo img{border-radius:18px;aspect-ratio:1.18/1}.photo-caption{left:12px;bottom:11px}.hero-copy>p{font-size:16px}.primary{width:100%}.impact-number strong{font-size:35px}.section{padding:52px 0}.section-head{margin-bottom:28px}.step-card{min-height:auto}.about-grid{gap:26px}.checkout{border-radius:18px}.checkout-top{padding:17px 15px 14px}.progress{gap:3px}.progress-item{gap:5px;font-size:9px}.progress-item .dot{width:24px;height:24px}.panel{padding:22px 15px}.form-grid{grid-template-columns:1fr}.field.full,.field.third{grid-column:auto}.amount-grid{grid-template-columns:1fr 1fr}.amount-card{padding:15px 12px}.amount-card strong{font-size:22px}.actions{flex-direction:column-reverse}.actions .back,.actions .next{width:100%}.review{grid-template-columns:1fr}.pix-box{padding:15px}.gallery{grid-template-columns:1fr}.footer-brand{font-size:22px}.cep-row{grid-template-columns:1fr auto}
+    }
+  </style>
+</head>
+<body>
+  <header class="container nav">
+    <a class="brand" href="#top" aria-label="Padre Mateus - início">
+      <span class="brand-mark">✦</span>
+      <span>Padre Mateus<small>Campanha de fé e solidariedade</small></span>
+    </a>
+    <a class="nav-cta" href="#contribuir">Quero receber</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="kicker">Uma lembrança de fé para sua casa</div>
+          <h1>Receba uma Medalha de São Bento em sua casa</h1>
+          <p>Faça sua doação para apoiar as ações da nossa paróquia e receba uma Medalha de São Bento como gesto de agradecimento. Essa corrente de solidariedade já ajudou mais de 5 mil brasileiros.</p>
+          <button class="primary js-go-form">Quero receber a minha</button>
+          <div class="trust">✓ Pagamento pelo aplicativo do seu banco</div>
+        </div>
+        <div class="hero-photo">
+          <img src="images/hero-medalha.jpg" alt="Medalha de São Bento dourada sobre tecido claro">
+          <div class="photo-caption"><strong>Medalha de São Bento</strong>Imagem ilustrativa</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <div class="container impact-inner">
+        <div class="impact-number"><strong>5 mil+</strong><span>brasileiros já ajudados pelas ações apoiadas por doações</span></div>
+        <div class="impact-phrase"><b>Fé que se transforma em cuidado.</b> Cada contribuição fortalece esta missão.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Simples e rápido</div>
+          <h2>Como participar</h2>
+        </div>
+        <div class="steps">
+          <article class="step-card"><div class="step-no">01</div><h3>Informe seu endereço</h3><p>Preencha seu nome e os dados de entrega. O CEP ajuda a completar o endereço automaticamente.</p></article>
+          <article class="step-card"><div class="step-no">02</div><h3>Escolha sua doação</h3><p>Depois do endereço, escolha o valor com que deseja contribuir para a missão.</p></article>
+          <article class="step-card"><div class="step-no">03</div><h3>Faça o Pix</h3><p>Use o QR Code ou copie o código. Depois, o WhatsApp abrirá com seu endereço já preenchido.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container about-grid">
+        <div class="about-image"><img src="images/padre-mateus.jpg" alt="Padre Mateus em um encontro fraterno"></div>
+        <div class="about-copy">
+          <div class="eyebrow">Quem conduz esta missão</div>
+          <h2>Uma palavra do Padre Mateus</h2>
+          <p>Esta campanha nasceu para unir devoção, proximidade e solidariedade. Ao receber sua Medalha de São Bento, você também passa a fazer parte de uma corrente que leva apoio a quem mais precisa.</p>
+          <p>Padre Mateus acompanha a campanha e permanece próximo da comunidade. Quando uma conversa precisar de orientação especial, ele poderá assumir pessoalmente o atendimento pelo WhatsApp.</p>
+          <div class="signature"><span class="mark">✦</span><div><strong>Padre Mateus</strong><small>Fé, acolhimento e serviço ao próximo</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contribuir">
+      <div class="container donation-wrap">
+        <div class="donation-title"><div class="eyebrow">Faça parte desta campanha</div><h2>Sua contribuição se transforma em cuidado</h2><p>Primeiro informe onde deseja receber a Medalha. Depois você escolhe o valor da sua doação.</p></div>
+        <div class="quote">“Que em tudo seja Deus glorificado.” — São Bento</div>
+
+        <div class="checkout" id="checkout">
+          <div class="checkout-top">
+            <div class="progress">
+              <div class="progress-item active" data-progress="1"><span class="dot">1</span><span>Entrega</span></div>
+              <div class="progress-item" data-progress="2"><span class="dot">2</span><span>Doação</span></div>
+              <div class="progress-item" data-progress="3"><span class="dot">3</span><span>Pix</span></div>
+            </div>
+          </div>
+
+          <section class="panel active" data-panel="1">
+            <h3>Onde devemos enviar sua Medalha?</h3>
+            <p class="intro">Preencha os dados de entrega. Você poderá conferir tudo antes de gerar o Pix.</p>
+            <form id="addressForm" novalidate>
+              <div class="form-grid">
+                <div class="field full" data-field="name"><label for="name">Seu nome completo</label><input id="name" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?"><span class="field-error">Informe seu nome completo.</span></div>
+                <div class="field" data-field="cep"><label for="cep">CEP</label><div class="cep-row"><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><button class="small-btn" type="button" id="findCep">Buscar</button></div><span class="field-error">Informe um CEP válido.</span></div>
+                <div class="field" data-field="uf"><label for="uf">Estado</label><select id="uf" autocomplete="address-level1"><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><span class="field-error">Selecione o estado.</span></div>
+                <div class="field full" data-field="street"><label for="street">Rua / Avenida</label><input id="street" autocomplete="address-line1" maxlength="120" placeholder="Rua, avenida, travessa..."><span class="field-error">Informe a rua.</span></div>
+                <div class="field" data-field="number"><label for="number">Número</label><input id="number" autocomplete="address-line2" maxlength="20" placeholder="123 ou S/N"><span class="field-error">Informe o número ou S/N.</span></div>
+                <div class="field" data-field="complement"><label for="complement">Complemento <span style="font-weight:400;color:#94887f">(opcional)</span></label><input id="complement" maxlength="100" placeholder="Apto, casa, bloco..."></div>
+                <div class="field" data-field="neighborhood"><label for="neighborhood">Bairro</label><input id="neighborhood" maxlength="100" placeholder="Seu bairro"><span class="field-error">Informe o bairro.</span></div>
+                <div class="field" data-field="city"><label for="city">Cidade</label><input id="city" autocomplete="address-level2" maxlength="100" placeholder="Sua cidade"><span class="field-error">Informe a cidade.</span></div>
+              </div>
+              <div class="privacy-note">Usamos estes dados somente para organizar sua participação na campanha e preparar o envio da Medalha. Não pedimos CPF nem dados bancários.</div>
+              <label class="checkline"><input id="privacy" type="checkbox"><span>Confirmo que os dados de entrega acima estão corretos e autorizo o uso deles para administrar esta participação e o envio da Medalha.</span></label>
+              <div class="actions"><button type="submit" class="next">Continuar para a contribuição →</button></div>
+            </form>
+          </section>
+
+          <section class="panel" data-panel="2">
+            <h3>Escolha o valor da sua doação</h3>
+            <p class="intro">Seu endereço já está preenchido. Agora escolha como deseja contribuir com esta missão.</p>
+            <div class="address-summary" id="addressSummary"><strong>Entrega</strong><span></span><a href="#" class="edit-link" id="editAddress">Editar endereço</a></div>
+            <div class="amount-grid">
+              <button type="button" class="amount-card" data-amount="20"><small>Doação</small><strong>R$ 20</strong></button>
+              <button type="button" class="amount-card selected" data-amount="50"><span class="badge">Destaque</span><small>Doação</small><strong>R$ 50</strong></button>
+              <button type="button" class="amount-card" data-amount="100"><small>Doação</small><strong>R$ 100</strong></button>
+              <button type="button" class="amount-card" data-amount="custom"><small>Outro</small><strong>valor</strong></button>
+            </div>
+            <div class="custom-box" id="customBox"><label for="customAmount">Digite o valor</label><input id="customAmount" type="number" min="20" step="1" inputmode="decimal" placeholder="R$ 20 ou mais"><span>Para receber a Medalha, o valor personalizado nesta campanha é a partir de R$ 20.</span></div>
+            <div class="actions"><button class="back" type="button" id="backToAddress">← Voltar</button><button class="next" type="button" id="goPix">Gerar Pix para doar →</button></div>
+          </section>
+
+          <section class="panel" data-panel="3">
+            <div class="pix-head"><div class="pix-value" id="pixValue">R$ 50,00</div><p>Escaneie o QR Code ou copie o código abaixo.</p></div>
+            <div class="review"><div class="review-box"><small>Entrega</small><strong id="reviewCity">—</strong></div><div class="review-box"><small>Código</small><strong id="orderCode">—</strong></div></div>
+            <div class="pix-box">
+              <div id="qrcode" aria-label="QR Code Pix"></div>
+              <div class="pix-copy"><label for="pixCode">Pix Copia e Cola</label><textarea class="pix-code" id="pixCode" readonly></textarea><button type="button" class="copy-btn" id="copyPix">Copiar código Pix</button><div class="receiver">Antes de confirmar no banco, confira se o recebedor exibido é <strong>DANILO DE ARRUDA SILVA</strong>, tesoureiro responsável pela campanha.</div></div>
+            </div>
+            <button type="button" class="paid-btn" id="paidBtn">Já fiz o Pix — continuar no WhatsApp</button>
+            <p class="paid-help">Seu endereço será colocado automaticamente na mensagem. Você não precisará preencher tudo novamente.</p>
+            <div class="actions"><button class="back" type="button" id="backToAmount">← Alterar valor</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Fé que acompanha</div><h2>Um símbolo presente no seu dia a dia</h2><p>A Medalha de São Bento recorda uma tradição de oração, confiança e perseverança.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">✦</div><h3>Símbolo de fé</h3><p>Uma lembrança para cultivar a oração e a confiança em Deus.</p></article>
+          <article class="feature"><div class="feature-icon">⌂</div><h3>Receba em casa</h3><p>Você informa o endereço antes da contribuição e confere os dados antes do Pix.</p></article>
+          <article class="feature"><div class="feature-icon">♡</div><h3>Gesto solidário</h3><p>Sua contribuição apoia as ações realizadas pela nossa paróquia.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Uma lembrança preparada com carinho</div><h2>Da oração até a sua casa</h2><p>Uma campanha inspirada na fé em São Bento e no cuidado com cada pessoa que participa desta missão.</p></div>
+        <div class="gallery">
+          <article class="gallery-card"><img src="images/fe-oracao.jpg" alt="Mãos segurando uma Medalha de São Bento durante a oração"><div class="gallery-caption"><strong>Fé que acompanha</strong><span>Uma lembrança para seus momentos de oração.</span></div></article>
+          <article class="gallery-card"><img src="images/entrega-medalha.jpg" alt="Medalha de São Bento preparada para envio"><div class="gallery-caption"><strong>Preparada para você</strong><span>Seu endereço já fica pronto antes de gerar o Pix.</span></div></article>
+        </div>
+        <div class="image-note">Imagens ilustrativas. O modelo e a embalagem enviados podem apresentar pequenas variações.</div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Dúvidas frequentes</div><h2>Antes de participar</h2></div>
+        <div class="faq">
+          <div class="faq-item"><button class="faq-q"><span>Como envio meu endereço?</span><span>+</span></button><div class="faq-a">Você preenche o endereço antes de escolher o valor da doação. Depois do Pix, o WhatsApp abre com esses dados já inseridos na mensagem para você apenas revisar e enviar.</div></div>
+          <div class="faq-item"><button class="faq-q"><span>Posso escolher outro valor?</span><span>+</span></button><div class="faq-a">Sim. Selecione “Outro valor” e informe uma contribuição a partir de R$ 20 para receber a Medalha.</div></div>
+          <div class="faq-item"><button class="faq-q"><span>Por que o Pix aparece em nome de Danilo?</span><span>+</span></button><div class="faq-a">Danilo de Arruda Silva é o tesoureiro da paróquia e o responsável pelo recebimento das doações desta campanha.</div></div>
+          <div class="faq-item"><button class="faq-q"><span>Como as doações ajudam?</span><span>+</span></button><div class="faq-a">As contribuições fortalecem as ações de acolhimento e solidariedade da campanha, que já ajudaram mais de 5 mil brasileiros.</div></div>
+          <div class="faq-item"><button class="faq-q"><span>O pagamento é confirmado na hora?</span><span>+</span></button><div class="faq-a">O Pix é realizado imediatamente pelo banco, mas a campanha faz a conferência manual antes de preparar o envio.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><div><div class="footer-brand">✦ Padre Mateus</div><p>Campanha Medalha de São Bento</p></div><div class="footer-right">Doação via Pix • Endereço preenchido antes da contribuição<br>Ambiente protegido por HTTPS</div></div></footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    /*
+      ADAPTAÇÃO DA PÁGINA ATUAL
+      - Mantém o conteúdo e as imagens da versão publicada.
+      - O endereço é preenchido ANTES dos valores de doação.
+      - O fluxo do n8n não precisa ser alterado: após o Pix, o WhatsApp abre
+        com nome, valor, código e endereço já preenchidos para o agente registrar no CRM.
+    */
+    const CONFIG = {
+      pixKey: '44572067848',
+      pixHolder: 'DANILO DE ARRUDA SILVA',
+      pixCity: 'POA',
+      whatsapp: '5511959832030',
+      minCustomAmount: 20
+    };
+
+    const state = { amount:50, address:null, orderCode:'', pix:'' };
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const digits = v => String(v||'').replace(/\D/g,'');
+
+    function toast(msg){
+      const el=$('#toast'); el.textContent=msg; el.classList.add('show');
+      clearTimeout(window.__toast); window.__toast=setTimeout(()=>el.classList.remove('show'),2600);
+    }
+    function setStep(step){
+      $$('.panel').forEach(p=>p.classList.toggle('active',Number(p.dataset.panel)===step));
+      $$('.progress-item').forEach(p=>{
+        const n=Number(p.dataset.progress); p.classList.toggle('active',n===step); p.classList.toggle('done',n<step);
+      });
+      $('#checkout').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    $$('.js-go-form').forEach(b=>b.addEventListener('click',()=>$('#contribuir').scrollIntoView({behavior:'smooth'})));
+
+    // Máscaras
+    $('#cep').addEventListener('input',e=>{let v=digits(e.target.value).slice(0,8);if(v.length>5)v=v.replace(/(\d{5})(\d{1,3})/,'$1-$2');e.target.value=v;});
+
+    async function lookupCep(){
+      const cep=digits($('#cep').value); if(cep.length!==8){markInvalid('cep',true);return;}
+      const btn=$('#findCep'); const old=btn.textContent; btn.textContent='...'; btn.disabled=true;
+      try{
+        const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); const d=await r.json();
+        if(d.erro) throw new Error('CEP não encontrado');
+        $('#street').value=d.logradouro||''; $('#neighborhood').value=d.bairro||''; $('#city').value=d.localidade||''; $('#uf').value=d.uf||'';
+        markInvalid('cep',false); $('#number').focus(); toast('Endereço encontrado pelo CEP.');
+      }catch(e){toast('Não foi possível buscar o CEP. Preencha o endereço manualmente.');}
+      finally{btn.textContent=old;btn.disabled=false;}
+    }
+    $('#findCep').addEventListener('click',lookupCep);
+    $('#cep').addEventListener('blur',()=>{if(digits($('#cep').value).length===8 && !$('#street').value) lookupCep();});
+
+    function markInvalid(name,on){const f=document.querySelector(`[data-field="${name}"]`);if(f)f.classList.toggle('invalid',on);}
+    function getAddress(){return {
+      name:$('#name').value.trim(), cep:digits($('#cep').value), street:$('#street').value.trim(), number:$('#number').value.trim(),
+      complement:$('#complement').value.trim(), neighborhood:$('#neighborhood').value.trim(), city:$('#city').value.trim(), uf:$('#uf').value.trim()
+    };}
+    function validateAddress(){
+      const a=getAddress(); const checks={name:a.name.length>=3,cep:a.cep.length===8,street:!!a.street,number:!!a.number,neighborhood:!!a.neighborhood,city:!!a.city,uf:!!a.uf};
+      Object.entries(checks).forEach(([k,v])=>markInvalid(k,!v));
+      if(!$('#privacy').checked){toast('Confirme os dados de entrega para continuar.');return null;}
+      if(!Object.values(checks).every(Boolean)){toast('Confira os campos destacados.');return null;}
+      return a;
+    }
+    function formatCep(cep){return cep.replace(/(\d{5})(\d{3})/,'$1-$2');}
+    function summaryAddress(a){return `${a.name} • ${a.street}, ${a.number}${a.complement?' - '+a.complement:''} • ${a.neighborhood} • ${a.city}/${a.uf} • CEP ${formatCep(a.cep)}`;}
+
+    // Rascunho no navegador para evitar perder endereço ao trocar de app para pagar o Pix.
+    function saveDraft(a){try{localStorage.setItem('saoBentoDelivery',JSON.stringify(a));}catch{}}
+    function restoreDraft(){try{
+      const a=JSON.parse(localStorage.getItem('saoBentoDelivery')||'null'); if(!a)return;
+      const map={name:'name',cep:'cep',street:'street',number:'number',complement:'complement',neighborhood:'neighborhood',city:'city',uf:'uf'};
+      Object.entries(map).forEach(([k,id])=>{if(a[k])$('#'+id).value=k==='cep'?formatCep(a[k]):a[k];});
+    }catch{}}
+    restoreDraft();
+
+    $('#addressForm').addEventListener('submit',e=>{
+      e.preventDefault(); const a=validateAddress(); if(!a)return; state.address=a; saveDraft(a);
+      $('#addressSummary span').textContent=summaryAddress(a); setStep(2);
+    });
+    $('#editAddress').addEventListener('click',e=>{e.preventDefault();setStep(1)}); $('#backToAddress').addEventListener('click',()=>setStep(1));
+
+    $$('.amount-card').forEach(card=>card.addEventListener('click',()=>{
+      $$('.amount-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');
+      if(card.dataset.amount==='custom'){state.amount=null;$('#customBox').classList.add('show');$('#customAmount').focus();}
+      else{state.amount=Number(card.dataset.amount);$('#customBox').classList.remove('show');}
+    }));
+
+    function money(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+    function sanitizePixText(s,max){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 $%*+\-./:]/g,'').slice(0,max);}
+    function tlv(id,value){value=String(value);return id+String(value.length).padStart(2,'0')+value;}
+    function crc16(payload){let crc=0xFFFF;for(let i=0;i<payload.length;i++){crc^=payload.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1),crc&=0xFFFF;}return crc.toString(16).toUpperCase().padStart(4,'0');}
+    function makeOrderCode(){const d=new Date();const y=String(d.getFullYear()).slice(-2),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `SB${y}${m}${day}${Math.random().toString(36).slice(2,8).toUpperCase()}`.slice(0,25);}
+    function buildPix(amount,txid){
+      const merchant=tlv('00','BR.GOV.BCB.PIX')+tlv('01',CONFIG.pixKey)+tlv('02','DOACAO SAO BENTO');
+      let p=tlv('00','01')+tlv('26',merchant)+tlv('52','0000')+tlv('53','986')+tlv('54',Number(amount).toFixed(2))+tlv('58','BR')+tlv('59',sanitizePixText(CONFIG.pixHolder,25))+tlv('60',sanitizePixText(CONFIG.pixCity,15))+tlv('62',tlv('05',sanitizePixText(txid,25)))+'6304';
+      return p+crc16(p);
+    }
+    function renderQr(payload){
+      const el=$('#qrcode');el.innerHTML='';
+      if(window.QRCode){new QRCode(el,{text:payload,width:168,height:168,correctLevel:QRCode.CorrectLevel.M});}
+      else{el.innerHTML='<small style="text-align:center;color:#746b64">QR Code indisponível. Use o Pix Copia e Cola.</small>';}
+    }
+
+    $('#goPix').addEventListener('click',()=>{
+      if(!state.address){const a=validateAddress();if(!a){setStep(1);return;}state.address=a;}
+      let amount=state.amount;
+      if(amount===null){amount=Number($('#customAmount').value);if(!Number.isFinite(amount)||amount<CONFIG.minCustomAmount){toast(`Informe um valor a partir de ${money(CONFIG.minCustomAmount)}.`);return;}}
+      state.amount=amount; state.orderCode=makeOrderCode(); state.pix=buildPix(amount,state.orderCode);
+      $('#pixValue').textContent=money(amount); $('#pixCode').value=state.pix; $('#orderCode').textContent=state.orderCode; $('#reviewCity').textContent=`${state.address.city}/${state.address.uf}`;
+      renderQr(state.pix); setStep(3);
+    });
+    $('#backToAmount').addEventListener('click',()=>setStep(2));
+
+    $('#copyPix').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(state.pix);toast('Código Pix copiado.');$('#copyPix').textContent='Código copiado ✓';setTimeout(()=>$('#copyPix').textContent='Copiar código Pix',2200);}catch{$('#pixCode').select();document.execCommand('copy');toast('Código Pix copiado.');}
+    });
+
+    $('#paidBtn').addEventListener('click',()=>{
+      if(!state.address||!state.orderCode)return;
+      const a=state.address;
+      const msg=[
+        `Olá! Acabei de fazer o Pix da campanha da Medalha de São Bento.`,
+        ``,
+        `Nome: ${a.name}`,
+        `Valor informado: ${money(state.amount)}`,
+        `Código: ${state.orderCode}`,
+        ``,
+        `ENDEREÇO PARA ENTREGA`,
+        `CEP: ${formatCep(a.cep)}`,
+        `Rua: ${a.street}`,
+        `Número: ${a.number}`,
+        `Complemento: ${a.complement||'Não possui'}`,
+        `Bairro: ${a.neighborhood}`,
+        `Cidade: ${a.city}`,
+        `UF: ${a.uf}`,
+        ``,
+        `Por favor, confirme o recebimento destas informações.`,
+      ].join('\n');
+      window.location.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    });
+
+    $$('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
+
+    // Guarda UTM somente para futura integração, sem misturar com dados pessoais em analytics.
+    try{const p=new URLSearchParams(location.search);const utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(p.get(k))utm[k]=p.get(k)});if(Object.keys(utm).length)localStorage.setItem('saoBentoUtm',JSON.stringify(utm));}catch{}
+  </script>
+</body>
+</html>
